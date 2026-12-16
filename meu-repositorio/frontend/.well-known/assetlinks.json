@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.nanebijus.loja",
+        "sha256_cert_fingerprints": ["BE:89:59:CE:F3:F2:BD:07:3F:A4:4A:52:4F:9F:CC:07:2E:81:9F:38:72:8A:96:5D:66:9C:C7:C3:B9:AA:F7:99"]
+      }
+    }]
