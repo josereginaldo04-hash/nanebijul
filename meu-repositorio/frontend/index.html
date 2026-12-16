@@ -3,509 +3,786 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NaneBijus | Loja de Bijuterias & Artesanatos</title>
-  
-  <!-- Bootstrap 5 CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- FontAwesome Icons -->
+  <title>NaneBijus | Bijuterias & Artesanato</title>
+  <meta name="description" content="NaneBijus: pedrinhas, fios, fechos, kits e bijuterias prontas para criar, presentear e brilhar. Monte seu pedido e finalize pelo WhatsApp.">
+  <meta name="theme-color" content="#3d2436">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-
   <style>
-    :root {
-      --primary-color: #d4a373;
-      --secondary-color: #fefae0;
-      --accent-color: #e76f51;
-      --dark-color: #2b2d42;
-      --bg-light: #faedcd;
+    :root{
+      --plum:#3d2436; --plum-2:#5a3350; --gold:#c99a5b; --gold-2:#e7c58f;
+      --cream:#fbf6ee; --paper:#fffdf9; --ink:#2d2230; --muted:#756879;
+      --teal:#147d74; --rose:#e8b4b8; --line:#eadfce; --shadow:0 24px 60px rgba(61,36,54,.14);
+      --radius:24px;
     }
-
-    body {
-      font-family: 'Montserrat', sans-serif;
-      background-color: #fdfbf7;
-      color: var(--dark-color);
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--cream);overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    button,input,select{font:inherit}
+    button{cursor:pointer}
+    .container{width:min(1220px,calc(100% - 40px));margin:0 auto}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;font-weight:800;color:var(--gold)}
+    .eyebrow:before{content:"";width:34px;height:1px;background:var(--gold)}
+    h1,h2,h3,.serif{font-family:'Fraunces',serif}
+    .section{padding:92px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:34px}
+    .section-head h2{font-size:clamp(2.1rem,4vw,3.5rem);line-height:1.02;margin:12px 0 0;color:var(--plum)}
+    .section-head p{max-width:520px;color:var(--muted);line-height:1.7;margin:0}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:15px 24px;font-weight:800;transition:.25s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#352313;box-shadow:0 14px 30px rgba(201,154,91,.32)}
+    .btn-dark{background:var(--plum);color:white}
+    .btn-light{background:rgba(255,255,255,.9);color:var(--plum)}
+    .btn-whats{background:#22b85f;color:white;width:100%}
+    .topbar{background:var(--plum);color:#f7e8d4;text-align:center;padding:10px 18px;font-size:.86rem;font-weight:600}
+    .topbar strong{color:var(--gold-2)}
+    .nav{position:sticky;top:0;z-index:50;background:rgba(251,246,238,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(234,223,206,.8)}
+    .nav-inner{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;font-family:'Fraunces',serif;font-size:1.75rem;font-weight:700;color:var(--plum)}
+    .brand-mark{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#ffe8bd,var(--gold) 58%,#9b6d35);color:white;box-shadow:0 10px 24px rgba(201,154,91,.35)}
+    .brand small{display:block;font-family:'Inter',sans-serif;font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-top:-4px}
+    .nav-links{display:flex;gap:30px;font-weight:700;font-size:.92rem;color:#59465c}
+    .nav-links a:hover{color:var(--gold)}
+    .nav-actions{display:flex;align-items:center;gap:10px}
+    .icon-btn{position:relative;border:1px solid var(--line);background:white;color:var(--plum);border-radius:999px;padding:11px 16px;font-weight:800}
+    .cart-count{position:absolute;top:-7px;right:-5px;min-width:23px;height:23px;padding:0 6px;border-radius:999px;background:#d94f70;color:white;display:grid;place-items:center;font-size:.72rem;border:2px solid var(--cream)}
+    .hero{position:relative;padding:74px 0 86px;background:
+      radial-gradient(circle at 88% 12%,rgba(231,197,143,.5),transparent 30%),
+      radial-gradient(circle at 8% 88%,rgba(232,180,184,.45),transparent 32%),
+      linear-gradient(180deg,#fffaf2,var(--cream))}
+    .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
+    .hero h1{font-size:clamp(3.2rem,7vw,6.4rem);line-height:.92;letter-spacing:-.035em;color:var(--plum);margin:20px 0 24px}
+    .hero h1 em{color:var(--gold);font-style:italic}
+    .hero-copy{font-size:1.13rem;line-height:1.8;color:var(--muted);max-width:620px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin:32px 0 36px}
+    .hero-points{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:650px}
+    .point{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:18px;padding:16px}
+    .point i{color:var(--teal);font-size:1.15rem}
+    .point strong{display:block;margin:8px 0 3px;color:var(--plum)}
+    .point span{font-size:.82rem;color:var(--muted);line-height:1.45}
+    .hero-visual{position:relative;min-height:590px}
+    .hero-main{position:absolute;inset:0 8% 8% 8%;border-radius:190px 190px 34px 34px;overflow:hidden;box-shadow:var(--shadow);border:10px solid rgba(255,255,255,.75)}
+    .hero-main img,.hero-card img{width:100%;height:100%;object-fit:cover;display:block}
+    .hero-card{position:absolute;width:42%;aspect-ratio:4/3;border-radius:24px;overflow:hidden;border:7px solid white;box-shadow:var(--shadow)}
+    .hero-card.one{left:0;bottom:4%}
+    .hero-card.two{right:0;top:8%;width:36%}
+    .hero-badge{position:absolute;right:3%;bottom:0;background:var(--plum);color:white;border-radius:22px;padding:18px 20px;box-shadow:var(--shadow);max-width:240px}
+    .hero-badge strong{font-family:'Fraunces',serif;font-size:1.35rem;display:block;color:var(--gold-2)}
+    .hero-badge span{font-size:.86rem;line-height:1.5;color:#eadff0}
+    .marquee{background:var(--plum);color:#f4e4cf;overflow:hidden;padding:16px 0;white-space:nowrap;font-family:'Fraunces',serif;font-size:1.1rem}
+    .marquee-track{display:inline-block;animation:marquee 28s linear infinite}
+    .marquee span{margin:0 24px}.marquee i{color:var(--gold-2);font-size:.75rem}
+    @keyframes marquee{to{transform:translateX(-50%)}}
+    .categories{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .category{position:relative;min-height:230px;border-radius:var(--radius);overflow:hidden;background:var(--plum);color:white;text-align:left;border:0;padding:0;box-shadow:0 16px 38px rgba(61,36,54,.12)}
+    .category img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72;transition:.45s}
+    .category:hover img{transform:scale(1.07);opacity:.86}
+    .category:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(45,25,42,.88))}
+    .category div{position:absolute;z-index:2;left:22px;right:22px;bottom:20px}
+    .category h3{font-size:1.55rem;margin:0 0 5px}
+    .category p{margin:0;color:#f2e5ef;font-size:.88rem;line-height:1.45}
+    .catalog-tools{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;margin-bottom:22px}
+    .search{display:flex;align-items:center;gap:12px;background:white;border:1px solid var(--line);border-radius:999px;padding:7px 8px 7px 20px;box-shadow:0 10px 28px rgba(61,36,54,.06)}
+    .search i{color:var(--gold)}
+    .search input{flex:1;border:0;outline:0;background:transparent;min-width:0}
+    .search button{border:0;background:var(--plum);color:white;border-radius:999px;padding:11px 18px;font-weight:800}
+    .sort{border:1px solid var(--line);background:white;border-radius:999px;padding:14px 18px;font-weight:700;color:var(--plum)}
+    .filters{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 18px;scrollbar-width:none}
+    .filters::-webkit-scrollbar{display:none}
+    .filter{white-space:nowrap;border:1px solid var(--line);background:white;color:#66536a;border-radius:999px;padding:11px 18px;font-weight:800;transition:.2s}
+    .filter.active,.filter:hover{background:var(--plum);color:white;border-color:var(--plum)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .product{background:var(--paper);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 14px 36px rgba(61,36,54,.07);transition:.3s;display:flex;flex-direction:column}
+    .product:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+    .product-media{position:relative;aspect-ratio:4/3;overflow:hidden;background:#f3e8d8}
+    .product-media img{width:100%;height:100%;object-fit:cover;display:block;transition:.5s}
+    .product:hover .product-media img{transform:scale(1.06)}
+    .tag{position:absolute;top:16px;left:16px;background:rgba(255,253,249,.92);color:var(--plum);border-radius:999px;padding:7px 12px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+    .fav{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#9a7b8e;box-shadow:0 8px 20px rgba(0,0,0,.12)}
+    .fav.active{color:#d94f70}
+    .product-body{padding:22px;display:flex;flex-direction:column;flex:1}
+    .product h3{font-size:1.35rem;line-height:1.2;color:var(--plum);margin:0 0 9px}
+    .product p{color:var(--muted);line-height:1.6;font-size:.92rem;margin:0 0 18px}
+    .price-row{margin-top:auto;display:flex;align-items:end;justify-content:space-between;gap:14px}
+    .price{font-size:1.45rem;font-weight:800;color:var(--teal)}
+    .price small{display:block;font-size:.72rem;color:var(--muted);font-weight:600}
+    .add{border:0;border-radius:999px;background:var(--plum);color:white;padding:12px 17px;font-weight:800}
+    .add:hover{background:var(--gold);color:#352313}
+    .empty{grid-column:1/-1;text-align:center;background:white;border:1px dashed #d8c7ae;border-radius:28px;padding:54px 24px;color:var(--muted)}
+    .empty i{font-size:2rem;color:var(--gold)}
+    .story{background:var(--plum);color:white;position:relative;overflow:hidden}
+    .story:before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(231,197,143,.28),transparent 68%);right:-180px;top:-220px}
+    .story-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+    .story h2{font-size:clamp(2.4rem,5vw,4.4rem);line-height:1;margin:14px 0 20px}
+    .story p{color:#e9dce9;line-height:1.85}
+    .story-list{display:grid;gap:14px;margin-top:28px}
+    .story-item{display:flex;gap:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:18px}
+    .story-item i{width:44px;height:44px;flex:0 0 44px;border-radius:50%;display:grid;place-items:center;background:rgba(231,197,143,.18);color:var(--gold-2)}
+    .story-item strong{display:block;margin-bottom:4px}
+    .story-item span{color:#ddcddd;line-height:1.55;font-size:.92rem}
+    .story-photo{border-radius:34px;overflow:hidden;min-height:560px;box-shadow:var(--shadow)}
+    .story-photo img{width:100%;height:100%;object-fit:cover;display:block}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .step{background:white;border:1px solid var(--line);border-radius:28px;padding:30px;position:relative;overflow:hidden}
+    .step-num{font-family:'Fraunces',serif;font-size:4.6rem;line-height:1;color:#f0dfc6;font-weight:700}
+    .step h3{color:var(--plum);font-size:1.45rem;margin:12px 0 9px}
+    .step p{color:var(--muted);line-height:1.7;margin:0}
+    .custom{background:linear-gradient(135deg,#fff4df,#f7dfe2);border:1px solid var(--line);border-radius:36px;padding:52px;display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center;overflow:hidden;position:relative}
+    .custom h2{font-size:clamp(2.2rem,4vw,3.8rem);color:var(--plum);line-height:1.02;margin:12px 0 16px}
+    .custom p{color:#6d5a68;line-height:1.8;max-width:650px}
+    .custom img{width:100%;height:340px;object-fit:cover;border-radius:28px;box-shadow:var(--shadow)}
+    .faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:52px}
+    .faq h2{font-size:clamp(2.2rem,4vw,3.6rem);color:var(--plum);line-height:1.02;margin:12px 0}
+    .faq p{color:var(--muted);line-height:1.75}
+    details{background:white;border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin-bottom:12px}
+    summary{cursor:pointer;font-weight:800;color:var(--plum)}
+    details p{margin:12px 0 0}
+    footer{background:#2c1b29;color:#e9dce9;padding:66px 0 30px}
+    .footer-grid{display:grid;grid-template-columns:1.4fr repeat(3,.7fr);gap:42px;padding-bottom:42px;border-bottom:1px solid rgba(255,255,255,.12)}
+    footer h3{color:white;margin:0 0 16px}
+    footer p,footer a{color:#cdbdce;line-height:1.8;font-size:.92rem}
+    footer a{display:block}footer a:hover{color:var(--gold-2)}
+    .copyright{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:24px;font-size:.84rem;color:#b9a5ba}
+    .drawer-wrap,.modal-wrap{position:fixed;inset:0;z-index:100;visibility:hidden}
+    .drawer-wrap.open,.modal-wrap.open{visibility:visible}
+    .overlay{position:absolute;inset:0;background:rgba(38,22,36,.58);backdrop-filter:blur(4px);opacity:0;transition:.3s}
+    .open .overlay{opacity:1}
+    .drawer{position:absolute;top:0;right:0;height:100%;width:min(440px,100%);background:var(--paper);transform:translateX(105%);transition:.35s;display:flex;flex-direction:column;box-shadow:-24px 0 60px rgba(0,0,0,.2)}
+    .open .drawer{transform:none}
+    .drawer-head,.modal-head{display:flex;align-items:center;justify-content:space-between;padding:24px;border-bottom:1px solid var(--line)}
+    .drawer-head h2,.modal-head h2{margin:0;color:var(--plum);font-size:1.7rem}
+    .close{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:white;color:var(--plum)}
+    .cart-items{flex:1;overflow:auto;padding:20px 24px}
+    .cart-empty{text-align:center;color:var(--muted);padding:70px 10px;line-height:1.7}
+    .cart-empty i{font-size:2.4rem;color:var(--gold)}
+    .cart-item{display:grid;grid-template-columns:74px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+    .cart-item img{width:74px;height:74px;object-fit:cover;border-radius:16px}
+    .cart-item h4{margin:2px 0 5px;color:var(--plum);font-size:.95rem;line-height:1.35}
+    .cart-item .unit{color:var(--muted);font-size:.82rem}
+    .qty{display:inline-flex;align-items:center;gap:10px;margin-top:9px;background:var(--cream);border-radius:999px;padding:4px}
+    .qty button{width:28px;height:28px;border-radius:50%;border:0;background:white;color:var(--plum);font-weight:800}
+    .remove{border:0;background:transparent;color:#b05268}
+    .drawer-foot{padding:22px 24px;border-top:1px solid var(--line);background:white}
+    .total{display:flex;justify-content:space-between;font-size:1.15rem;font-weight:800;color:var(--plum);margin-bottom:8px}
+    .drawer-note{font-size:.82rem;color:var(--muted);line-height:1.55;margin:0 0 16px}
+    .modal{position:absolute;left:50%;top:50%;width:min(520px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;background:var(--paper);border-radius:30px;transform:translate(-50%,-46%);opacity:0;transition:.3s;box-shadow:var(--shadow)}
+    .open .modal{transform:translate(-50%,-50%);opacity:1}
+    .modal-body{padding:24px}
+    .tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--cream);padding:5px;border-radius:999px;margin-bottom:22px}
+    .tabs button{border:0;background:transparent;border-radius:999px;padding:11px;font-weight:800;color:var(--muted)}
+    .tabs button.active{background:var(--plum);color:white}
+    .field{margin-bottom:15px}
+    .field label{display:block;font-size:.84rem;font-weight:800;color:var(--plum);margin-bottom:7px}
+    .field input{width:100%;border:1px solid var(--line);border-radius:15px;padding:14px 15px;outline:0;background:white}
+    .field input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,154,91,.16)}
+    .form-note{font-size:.82rem;color:var(--muted);line-height:1.6}
+    .toast{position:fixed;left:50%;bottom:26px;z-index:130;transform:translate(-50%,90px);background:var(--plum);color:white;border-radius:999px;padding:14px 20px;font-weight:700;box-shadow:var(--shadow);transition:.35s;max-width:calc(100% - 32px);text-align:center}
+    .toast.show{transform:translate(-50%,0)}
+    .float-whats{position:fixed;right:22px;bottom:22px;z-index:80;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#22b85f;color:white;font-size:1.65rem;box-shadow:0 16px 36px rgba(34,184,95,.38)}
+    .reveal{opacity:0;transform:translateY(24px);transition:.7s ease}
+    .reveal.visible{opacity:1;transform:none}
+    @media(max-width:980px){
+      .nav-links{display:none}.hero-grid,.story-grid,.faq,.custom{grid-template-columns:1fr}
+      .hero-visual{min-height:520px}.categories{grid-template-columns:repeat(2,1fr)}
+      .grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr 1fr}.section-head{display:block}.section-head p{margin-top:14px}
     }
-
-    .brand-font {
-      font-family: 'Playfair Display', serif;
-    }
-
-    .navbar {
-      background-color: #ffffff;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-    }
-
-    .btn-nane {
-      background-color: var(--primary-color);
-      color: white;
-      font-weight: 600;
-      border: none;
-      transition: all 0.3s;
-    }
-
-    .btn-nane:hover {
-      background-color: #bc8a5f;
-      color: white;
-    }
-
-    .btn-whatsapp {
-      background-color: #25d366;
-      color: white;
-      font-weight: 600;
-      border: none;
-    }
-
-    .btn-whatsapp:hover {
-      background-color: #1da851;
-      color: white;
-    }
-
-    .product-card {
-      border: none;
-      border-radius: 12px;
-      transition: transform 0.3s, box-shadow 0.3s;
-      background: white;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
-    }
-
-    .product-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-    }
-
-    .product-img {
-      height: 200px;
-      object-fit: cover;
-      border-top-left-radius: 12px;
-      border-top-right-radius: 12px;
-    }
-
-    .badge-cat {
-      background-color: var(--bg-light);
-      color: #8a5a36;
-      font-weight: 500;
-    }
-
-    .cart-badge {
-      background-color: var(--accent-color);
+    @media(max-width:640px){
+      .container{width:calc(100% - 28px)}.section{padding:64px 0}
+      .brand{font-size:1.4rem}.brand small{display:none}.icon-btn{padding:10px 12px}.icon-btn span{display:none}
+      .hero{padding-top:42px}.hero-points{grid-template-columns:1fr}.hero-visual{min-height:430px}
+      .hero-main{inset:0 4% 10% 4%}.hero-badge{max-width:205px;padding:14px}
+      .categories,.grid{grid-template-columns:1fr}.catalog-tools{grid-template-columns:1fr}.sort{width:100%}
+      .custom{padding:30px 22px}.footer-grid{grid-template-columns:1fr}
+      .cart-item{grid-template-columns:64px 1fr auto}.cart-item img{width:64px;height:64px}
     }
   </style>
 </head>
 <body>
+  <div class="topbar">✨ Pedidos pelo WhatsApp · <strong>Monte seu carrinho</strong> e finalize em poucos minutos</div>
 
-  <!-- NAVBAR -->
-  <nav class="navbar navbar-expand-lg sticky-top">
-    <div class="container">
-      <a class="navbar-brand brand-font fs-3 text-dark fw-bold" href="#">
-        <i class="fa-solid fa-gem text-warning me-2"></i>NaneBijus
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#inicio" aria-label="NaneBijus - início">
+        <span class="brand-mark"><i class="fa-solid fa-gem"></i></span>
+        <span>NaneBijus<small>Bijuterias & Artesanato</small></span>
       </a>
-      
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <div class="collapse navbar-collapse" id="navContent">
-        <div class="mx-auto w-50 my-2 my-lg-0">
-          <div class="input-group">
-            <input type="text" id="searchInput" class="form-control" placeholder="Buscar pedrinhas, fios, fechos..." onkeyup="filtrarProdutos()">
-            <button class="btn btn-outline-secondary"><i class="fa-solid fa-magnifying-glass"></i></button>
-          </div>
-        </div>
-
-        <div class="d-flex align-items-center gap-3">
-          <!-- Área de Conta/Usuário -->
-          <div id="areaUsuario">
-            <button class="btn btn-outline-dark btn-sm" data-bs-toggle="modal" data-bs-target="#modalAuth">
-              <i class="fa-solid fa-user me-1"></i> Entrar / Cadastrar
-            </button>
-          </div>
-
-          <!-- Botão do Carrinho -->
-          <button class="btn btn-nane position-relative" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCarrinho">
-            <i class="fa-solid fa-cart-shopping me-1"></i> Carrinho
-            <span id="carrinhoQtd" class="position-absolute top-0 start-100 translate-middle badge rounded-pill cart-badge">0</span>
-          </button>
-        </div>
+      <div class="nav-links">
+        <a href="#categorias">Categorias</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#como-pedir">Como pedir</a>
+        <a href="#duvidas">Dúvidas</a>
+      </div>
+      <div class="nav-actions">
+        <span id="areaUsuario"></span>
+        <button class="icon-btn" onclick="abrirCarrinho()" aria-label="Abrir carrinho">
+          <i class="fa-solid fa-bag-shopping"></i> <span>Carrinho</span>
+          <span class="cart-count" id="carrinhoQtd">0</span>
+        </button>
       </div>
     </div>
   </nav>
 
-  <!-- BANNER PRINCIPAL -->
-  <header class="py-5 text-center text-white" style="background: linear-gradient(135deg, #d4a373 0%, #e76f51 100%);">
-    <div class="container">
-      <h1 class="brand-font display-4 fw-bold mb-2">Sua Loja Completa de Bijuterias e Artesanato</h1>
-      <p class="fs-5">Pedrinhas, Fios, Fechos e Bijuterias Prontas com entrega rápida e atendimento via WhatsApp!</p>
+  <header class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Feito para criar e brilhar</span>
+        <h1>Beleza que nasce <em>das suas mãos.</em></h1>
+        <p class="hero-copy">Pedrinhas, fios, fechos, kits e bijuterias prontas reunidos em uma loja feita para quem ama artesanato — e para quem quer presentear com algo especial.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#catalogo">Ver o catálogo <i class="fa-solid fa-arrow-down"></i></a>
+          <a class="btn btn-light" href="#como-pedir">Como fazer meu pedido</a>
+        </div>
+        <div class="hero-points">
+          <div class="point"><i class="fa-solid fa-layer-group"></i><strong>Variedade</strong><span>Insumos e peças prontas em um só lugar.</span></div>
+          <div class="point"><i class="fa-brands fa-whatsapp"></i><strong>Atendimento direto</strong><span>Pedido enviado e confirmado pelo WhatsApp.</span></div>
+          <div class="point"><i class="fa-solid fa-heart"></i><strong>Feito com carinho</strong><span>Escolha, combine e crie do seu jeito.</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Produtos NaneBijus">
+        <div class="hero-main"><img src="images/pulseira-olho-grego.jpg" alt="Pulseira dourada com olhos gregos azuis"></div>
+        <div class="hero-card one"><img src="images/pedrinhas-cristal.jpg" alt="Pedrinhas de cristal para bijuterias"></div>
+        <div class="hero-card two"><img src="images/colar-micangas.jpg" alt="Colar artesanal de miçangas coloridas"></div>
+        <div class="hero-badge"><strong>Do material à peça pronta</strong><span>Encontre tudo para montar sua próxima criação.</span></div>
+      </div>
     </div>
   </header>
 
-  <!-- FILTROS POR CATEGORIA -->
-  <div class="container my-4">
-    <div class="d-flex gap-2 overflow-auto pb-2" id="botoesCategorias">
-      <button class="btn btn-sm btn-dark rounded-pill active" onclick="filtrarCategoria('Todas', this)">Todas</button>
-      <button class="btn btn-sm btn-outline-dark rounded-pill" onclick="filtrarCategoria('Pedrinhas', this)">Pedrinhas & Miçangas</button>
-      <button class="btn btn-sm btn-outline-dark rounded-pill" onclick="filtrarCategoria('Fios', this)">Fios (Nylon/Silicone)</button>
-      <button class="btn btn-sm btn-outline-dark rounded-pill" onclick="filtrarCategoria('Fechos', this)">Fechos & Terminais</button>
-      <button class="btn btn-sm btn-outline-dark rounded-pill" onclick="filtrarCategoria('Prontas', this)">Bijuterias Prontas</button>
-      <button class="btn btn-sm btn-outline-dark rounded-pill" onclick="filtrarCategoria('Artesanato', this)">Kits & Artesanatos</button>
-    </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack"></div>
   </div>
 
-  <!-- CATÁLOGO DE PRODUTOS -->
-  <main class="container mb-5">
-    <div class="row g-4" id="gridProdutos">
-      <!-- Produtos renderizados via JS -->
-    </div>
+  <main>
+    <section class="section" id="categorias">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Explore a loja</span><h2>Comece pela sua<br>próxima ideia</h2></div>
+          <p>Seja para montar uma pulseira, renovar seu estoque de materiais ou escolher uma peça pronta, encontre rapidamente o que você procura.</p>
+        </div>
+        <div class="categories">
+          <button class="category reveal" onclick="selecionarCategoria('Pedrinhas')">
+            <img src="images/pedrinhas-cristal.jpg" alt="Pedrinhas e miçangas">
+            <div><h3>Pedrinhas & Miçangas</h3><p>Brilho e cor para suas criações.</p></div>
+          </button>
+          <button class="category reveal" onclick="selecionarCategoria('Fios')">
+            <img src="images/fio-silicone.jpg" alt="Fios para bijuterias">
+            <div><h3>Fios & Elásticos</h3><p>Base firme para pulseiras e colares.</p></div>
+          </button>
+          <button class="category reveal" onclick="selecionarCategoria('Fechos')">
+            <img src="images/kit-fechos.jpg" alt="Fechos e terminais dourados">
+            <div><h3>Fechos & Terminais</h3><p>O acabamento que valoriza a peça.</p></div>
+          </button>
+          <button class="category reveal" onclick="selecionarCategoria('Prontas')">
+            <img src="images/colar-micangas.jpg" alt="Bijuterias prontas">
+            <div><h3>Bijuterias Prontas</h3><p>Peças para usar ou presentear.</p></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="catalogo" style="padding-top:20px">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Catálogo NaneBijus</span><h2>Escolha seus<br>favoritos</h2></div>
+          <p>Busque pelo nome, filtre por categoria e adicione ao carrinho. Ao finalizar, seu pedido chega organizado no WhatsApp da loja.</p>
+        </div>
+
+        <div class="catalog-tools">
+          <label class="search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="searchInput" type="search" placeholder="Buscar pedrinhas, fios, fechos, pulseira..." oninput="atualizarCatalogo()">
+            <button type="button" onclick="document.getElementById('gridProdutos').scrollIntoView({behavior:'smooth'})">Buscar</button>
+          </label>
+          <select class="sort" id="sortSelect" onchange="atualizarCatalogo()" aria-label="Ordenar produtos">
+            <option value="destaques">Ordenar: destaques</option>
+            <option value="menor">Menor preço</option>
+            <option value="maior">Maior preço</option>
+            <option value="nome">Nome A–Z</option>
+          </select>
+        </div>
+
+        <div class="filters" id="botoesCategorias"></div>
+        <div class="grid" id="gridProdutos"></div>
+      </div>
+    </section>
+
+    <section class="section story" id="sobre">
+      <div class="container story-grid">
+        <div class="reveal">
+          <span class="eyebrow">A essência NaneBijus</span>
+          <h2>Uma loja para quem transforma detalhes em beleza.</h2>
+          <p>A NaneBijus nasceu para aproximar artesãs, criadoras e apaixonadas por bijuterias dos materiais certos para cada projeto. Aqui, cada pedrinha, fio e fecho pode virar uma peça única — feita à mão, com identidade e carinho.</p>
+          <div class="story-list">
+            <div class="story-item"><i class="fa-solid fa-gem"></i><div><strong>Materiais para criar</strong><span>Itens essenciais para pulseiras, colares e artesanatos.</span></div></div>
+            <div class="story-item"><i class="fa-solid fa-gift"></i><div><strong>Peças para presentear</strong><span>Bijuterias prontas com charme artesanal.</span></div></div>
+            <div class="story-item"><i class="fa-solid fa-comments"></i><div><strong>Compra sem complicação</strong><span>Você monta o pedido no site e confirma tudo pelo WhatsApp.</span></div></div>
+          </div>
+        </div>
+        <div class="story-photo reveal"><img src="images/kit-fechos.jpg" alt="Fechos dourados para bijuterias artesanais"></div>
+      </div>
+    </section>
+
+    <section class="section" id="como-pedir">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Simples e direto</span><h2>Como fazer<br>seu pedido</h2></div>
+          <p>Sem cadastro complicado para navegar: escolha os produtos, revise o carrinho e envie. A confirmação e o pagamento são combinados no atendimento.</p>
+        </div>
+        <div class="steps">
+          <article class="step reveal"><div class="step-num">01</div><h3>Escolha os produtos</h3><p>Navegue pelo catálogo, use a busca ou filtre pela categoria que você precisa.</p></article>
+          <article class="step reveal"><div class="step-num">02</div><h3>Monte seu carrinho</h3><p>Adicione os itens, ajuste as quantidades e confira o valor total antes de enviar.</p></article>
+          <article class="step reveal"><div class="step-num">03</div><h3>Finalize no WhatsApp</h3><p>Seu pedido chega organizado para a loja confirmar disponibilidade, entrega e pagamento.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:0 0 92px">
+      <div class="container">
+        <div class="custom reveal">
+          <div>
+            <span class="eyebrow">Não achou o que procurava?</span>
+            <h2>Conte sua ideia para a NaneBijus.</h2>
+            <p>Precisa de uma cor específica, uma quantidade maior ou quer ajuda para escolher os materiais de uma peça? Chame no WhatsApp e explique o que você imagina. A loja confirma as possibilidades com você.</p>
+            <button class="btn btn-dark" onclick="falarComLoja()"><i class="fa-brands fa-whatsapp"></i> Falar com a loja</button>
+          </div>
+          <img src="images/colar-micangas.jpg" alt="Colar artesanal colorido">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="duvidas" style="padding-top:10px">
+      <div class="container faq">
+        <div class="reveal">
+          <span class="eyebrow">Perguntas frequentes</span>
+          <h2>Dúvidas antes de pedir?</h2>
+          <p>Veja as respostas rápidas. Se ainda ficar alguma pergunta, o atendimento pelo WhatsApp resolve com você.</p>
+          <button class="btn btn-gold" onclick="falarComLoja()"><i class="fa-brands fa-whatsapp"></i> Tirar dúvida no WhatsApp</button>
+        </div>
+        <div class="reveal">
+          <details open><summary>Como finalizo minha compra?</summary><p>Adicione os produtos ao carrinho, confira as quantidades e clique em finalizar. O site monta a mensagem do pedido e abre o WhatsApp da loja para você enviar.</p></details>
+          <details><summary>Preciso criar conta para comprar?</summary><p>Para enviar o pedido, a loja pede um cadastro rápido com nome, telefone e endereço de entrega. Isso ajuda a organizar seu atendimento.</p></details>
+          <details><summary>Os preços do site são os valores finais?</summary><p>Os preços dos produtos aparecem no catálogo e no carrinho. Entrega e forma de pagamento são confirmadas pela loja no WhatsApp antes de fechar o pedido.</p></details>
+          <details><summary>Posso pedir ajuda para escolher materiais?</summary><p>Pode. Chame a loja no WhatsApp, conte que peça você quer montar e peça orientação sobre pedrinhas, fios e fechos.</p></details>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- OFFCANVAS DO CARRINHO DE COMPRAS -->
-  <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasCarrinho">
-    <div class="offcanvas-header border-bottom">
-      <h5 class="offcanvas-title brand-font"><i class="fa-solid fa-bag-shopping me-2"></i>Meu Carrinho</h5>
-      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
-    </div>
-    <div class="offcanvas-body d-flex flex-column">
-      <div id="itensCarrinho" class="flex-grow-1 overflow-auto mb-3">
-        <!-- Itens do Carrinho -->
-      </div>
-      
-      <div class="border-top pt-3">
-        <div class="d-flex justify-content-between fs-5 fw-bold mb-3">
-          <span>Total:</span>
-          <span id="subtotalCarrinho" class="text-success">R$ 0,00</span>
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="#inicio" style="color:white"><span class="brand-mark"><i class="fa-solid fa-gem"></i></span><span>NaneBijus</span></a>
+          <p>Bijuterias, materiais e artesanato para criar peças únicas ou presentear alguém especial.</p>
         </div>
-        <button class="btn btn-whatsapp w-100 py-2 fs-6" onclick="iniciarCheckout()">
-          <i class="fa-brands fa-whatsapp me-2 fs-5"></i> Finalizar Pedido via WhatsApp
-        </button>
+        <div><h3>Navegação</h3><a href="#categorias">Categorias</a><a href="#catalogo">Catálogo</a><a href="#sobre">Sobre a loja</a><a href="#como-pedir">Como pedir</a></div>
+        <div><h3>Categorias</h3><a href="#catalogo" onclick="selecionarCategoria('Pedrinhas')">Pedrinhas & Miçangas</a><a href="#catalogo" onclick="selecionarCategoria('Fios')">Fios & Elásticos</a><a href="#catalogo" onclick="selecionarCategoria('Fechos')">Fechos & Terminais</a><a href="#catalogo" onclick="selecionarCategoria('Prontas')">Bijuterias Prontas</a></div>
+        <div><h3>Atendimento</h3><p>Pedidos e dúvidas pelo WhatsApp da loja.</p><button class="btn btn-gold" onclick="falarComLoja()"><i class="fa-brands fa-whatsapp"></i> Chamar agora</button></div>
+      </div>
+      <div class="copyright"><span>© <span id="anoAtual"></span> NaneBijus. Todos os direitos reservados.</span><span>Feito com carinho para quem ama criar.</span></div>
+    </div>
+  </footer>
+
+  <button class="float-whats" onclick="falarComLoja()" aria-label="Falar com a NaneBijus no WhatsApp"><i class="fa-brands fa-whatsapp"></i></button>
+
+  <!-- CARRINHO -->
+  <div class="drawer-wrap" id="carrinhoWrap" aria-hidden="true">
+    <div class="overlay" onclick="fecharCarrinho()"></div>
+    <aside class="drawer" aria-label="Carrinho de compras">
+      <div class="drawer-head">
+        <div><span class="eyebrow">Seu pedido</span><h2>Meu carrinho</h2></div>
+        <button class="close" onclick="fecharCarrinho()" aria-label="Fechar carrinho"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="cart-items" id="itensCarrinho"></div>
+      <div class="drawer-foot">
+        <div class="total"><span>Total dos produtos</span><span id="subtotalCarrinho">R$ 0,00</span></div>
+        <p class="drawer-note">Entrega e pagamento são confirmados pela loja no WhatsApp antes de fechar o pedido.</p>
+        <button class="btn btn-whats" onclick="iniciarCheckout()"><i class="fa-brands fa-whatsapp"></i> Finalizar pedido pelo WhatsApp</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- LOGIN / CADASTRO -->
+  <div class="modal-wrap" id="authWrap" aria-hidden="true">
+    <div class="overlay" onclick="fecharAuth()"></div>
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Acessar conta">
+      <div class="modal-head">
+        <div><span class="eyebrow">Sua conta</span><h2 id="tituloAuth">Acessar a NaneBijus</h2></div>
+        <button class="close" onclick="fecharAuth()" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="tabs">
+          <button id="tab-login" class="active" onclick="alternarAbaAuth('login')">Entrar</button>
+          <button id="tab-cadastro" onclick="alternarAbaAuth('cadastro')">Criar cadastro</button>
+        </div>
+
+        <form id="formLogin" onsubmit="executarLogin(event)">
+          <div class="field"><label for="loginIdentificador">Telefone ou e-mail</label><input id="loginIdentificador" required placeholder="Ex: (81) 99999-9999"></div>
+          <div class="field"><label for="loginSenha">Senha</label><input id="loginSenha" type="password" required placeholder="Sua senha"></div>
+          <button class="btn btn-gold" style="width:100%" type="submit">Entrar</button>
+          <p class="form-note">Seu cadastro fica salvo neste aparelho para agilizar os próximos pedidos.</p>
+        </form>
+
+        <form id="formCadastro" onsubmit="executarCadastro(event)" style="display:none">
+          <div class="field"><label for="cadNome">Nome completo</label><input id="cadNome" required placeholder="Seu nome"></div>
+          <div class="field"><label for="cadTelefone">WhatsApp / telefone</label><input id="cadTelefone" type="tel" required placeholder="(81) 99999-9999"></div>
+          <div class="field"><label for="cadEndereco">Endereço de entrega</label><input id="cadEndereco" required placeholder="Rua, número e bairro"></div>
+          <div class="field"><label for="cadCidade">Cidade / estado</label><input id="cadCidade" required placeholder="Ex: Recife - PE"></div>
+          <div class="field"><label for="cadSenha">Criar senha</label><input id="cadSenha" type="password" required placeholder="Crie uma senha"></div>
+          <button class="btn btn-gold" style="width:100%" type="submit">Cadastrar e continuar</button>
+          <p class="form-note">Usamos esses dados apenas para montar e organizar o seu pedido.</p>
+        </form>
       </div>
     </div>
   </div>
 
-  <!-- MODAL LOGIN / CADASTRO -->
-  <div class="modal fade" id="modalAuth" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title brand-font" id="tituloAuth">Acessar Conta</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body">
-          <!-- Aba de Alternância -->
-          <ul class="nav nav-pills nav-justified mb-3" id="pills-tab">
-            <li class="nav-item">
-              <button class="nav-link active" id="tab-login" onclick="alternarAbaAuth('login')">Entrar</button>
-            </li>
-            <li class="nav-item">
-              <button class="nav-link" id="tab-cadastro" onclick="alternarAbaAuth('cadastro')">Criar Cadastro</button>
-            </li>
-          </ul>
+  <div class="toast" id="toast"></div>
 
-          <!-- Form de Login -->
-          <form id="formLogin" onsubmit="executarLogin(event)">
-            <div class="mb-3">
-              <label class="form-label">Telefone ou E-mail</label>
-              <input type="text" id="loginIdentificador" class="form-control" required placeholder="Ex: (81) 99999-9999">
-            </div>
-            <div class="mb-3">
-              <label class="form-label">Senha</label>
-              <input type="password" id="loginSenha" class="form-control" required placeholder="******">
-            </div>
-            <button type="submit" class="btn btn-nane w-100">Entrar</button>
-          </form>
-
-          <!-- Form de Cadastro -->
-          <form id="formCadastro" onsubmit="executarCadastro(event)" style="display: none;">
-            <div class="mb-2">
-              <label class="form-label">Nome Completo</label>
-              <input type="text" id="cadNome" class="form-control" required placeholder="Seu nome">
-            </div>
-            <div class="mb-2">
-              <label class="form-label">WhatsApp/Telefone</label>
-              <input type="tel" id="cadTelefone" class="form-control" required placeholder="(81) 99999-9999">
-            </div>
-            <div class="mb-2">
-              <label class="form-label">Endereço de Entrega</label>
-              <input type="text" id="cadEndereco" class="form-control" required placeholder="Rua, Número, Bairro">
-            </div>
-            <div class="mb-2">
-              <label class="form-label">Cidade / Estado</label>
-              <input type="text" id="cadCidade" class="form-control" required placeholder="Ex: Recife - PE">
-            </div>
-            <div class="mb-3">
-              <label class="form-label">Criar Senha</label>
-              <input type="password" id="cadSenha" class="form-control" required placeholder="******">
-            </div>
-            <button type="submit" class="btn btn-nane w-100">Cadastrar e Salvar</button>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- JS do Bootstrap -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
-  <!-- LÓGICA JAVASCRIPT DA LOJA -->
   <script>
-    // 1. CONFIGURAÇÕES & DADOS DOS PRODUTOS
-    const NUMERO_WHATSAPP_EMPRESA = "5581973361261"; // NÚMERO ATUALIZADO
+    const NUMERO_WHATSAPP_EMPRESA = "5581973361261";
 
     const produtos = [
-      { id: 1, nome: "Pedrinhas de Cristal 6mm (Pacote 100g)", categoria: "Pedrinhas", preco: 14.90, img: "images/pedrinhas-cristal.jpg" },
-      { id: 2, nome: "Fio de Nylon Transparente 0.35mm", categoria: "Fios", preco: 8.50, img: "images/fio-nylon.jpg" },
-      { id: 3, nome: "Fio de Silicone Elástico para Pulseiras", categoria: "Fios", preco: 9.90, img: "images/fio-silicone.jpg" },
-      { id: 4, nome: "Kit Fechos Lagostim + Terminais Dourados", categoria: "Fechos", preco: 12.00, img: "images/kit-fechos.jpg" },
-      { id: 5, nome: "Pulseira Pronta Olho Grego Folheada", categoria: "Prontas", preco: 29.90, img: "images/pulseira-olho-grego.jpg" },
-      { id: 6, nome: "Colar Artesanal de Miçangas Coloridas", categoria: "Prontas", preco: 35.00, img: "images/colar-micangas.jpg" }
+      { id:1, nome:"Pedrinhas de Cristal 6mm (Pacote 100g)", categoria:"Pedrinhas", preco:14.90, img:"images/pedrinhas-cristal.jpg", selo:"Para criar", descricao:"Cristais delicados para dar brilho a pulseiras, colares e peças artesanais." },
+      { id:2, nome:"Fio de Nylon Transparente 0.35mm", categoria:"Fios", preco:8.50, img:"images/fio-nylon.jpg", selo:"Essencial", descricao:"Fio discreto e resistente para montar bijuterias com acabamento limpo." },
+      { id:3, nome:"Fio de Silicone Elástico para Pulseiras", categoria:"Fios", preco:9.90, img:"images/fio-silicone.jpg", selo:"Essencial", descricao:"Elasticidade e praticidade para pulseiras confortáveis e bem ajustadas." },
+      { id:4, nome:"Kit Fechos Lagostim + Terminais Dourados", categoria:"Fechos", preco:12.00, img:"images/kit-fechos.jpg", selo:"Acabamento", descricao:"Fechos e terminais dourados para finalizar suas peças com elegância." },
+      { id:5, nome:"Pulseira Pronta Olho Grego Folheada", categoria:"Prontas", preco:29.90, img:"images/pulseira-olho-grego.jpg", selo:"Peça pronta", descricao:"Pulseira dourada com olhos gregos azuis: proteção, charme e presença." },
+      { id:6, nome:"Colar Artesanal de Miçangas Coloridas", categoria:"Prontas", preco:35.00, img:"images/colar-micangas.jpg", selo:"Peça pronta", descricao:"Colar artesanal colorido para iluminar o visual e presentear com alegria." }
     ];
 
+    const categorias = [
+      { valor:"Todas", rotulo:"Todas" },
+      { valor:"Pedrinhas", rotulo:"Pedrinhas & Miçangas" },
+      { valor:"Fios", rotulo:"Fios (Nylon/Silicone)" },
+      { valor:"Fechos", rotulo:"Fechos & Terminais" },
+      { valor:"Prontas", rotulo:"Bijuterias Prontas" },
+      { valor:"Artesanato", rotulo:"Kits & Artesanatos" }
+    ];
+
+    let categoriaAtual = "Todas";
     let carrinho = [];
     let usuarioLogado = null;
+    let favoritos = new Set(JSON.parse(localStorage.getItem("nanebijus_favoritos") || "[]"));
+    let toastTimer = null;
 
-    // 2. INICIALIZAÇÃO DA PÁGINA
+    const dinheiro = valor => valor.toLocaleString("pt-BR", { style:"currency", currency:"BRL" });
+    const escapar = texto => String(texto).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;" }[c]));
+
     document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("anoAtual").textContent = new Date().getFullYear();
+      montarMarquee();
+      montarFiltros();
       carregarUsuarioSalvo();
-      renderizarProdutos(produtos);
+      carregarCarrinhoSalvo();
+      atualizarCatalogo();
+      atualizarCarrinho();
+      ativarReveal();
     });
 
-    // 3. SESSÃO DE USUÁRIO (LOGIN / CADASTRO)
-    function carregarUsuarioSalvo() {
-      const sessao = localStorage.getItem("nanebijus_usuario");
-      if (sessao) {
-        usuarioLogado = JSON.parse(sessao);
-        atualizarHeaderUsuario();
-      }
+    function montarMarquee(){
+      const itens = ["Pedrinhas de cristal","Fios e elásticos","Fechos dourados","Bijuterias prontas","Artesanato com carinho","Pedidos pelo WhatsApp"];
+      const bloco = itens.map(item => `<span>${item}</span><i class="fa-solid fa-gem"></i>`).join("");
+      document.getElementById("marqueeTrack").innerHTML = bloco + bloco;
     }
 
-    function atualizarHeaderUsuario() {
-      const area = document.getElementById("areaUsuario");
-      if (usuarioLogado) {
-        area.innerHTML = `
-          <div class="dropdown">
-            <button class="btn btn-outline-success btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
-              <i class="fa-solid fa-circle-user me-1"></i> Olá, ${usuarioLogado.nome.split(' ')[0]}
+    function montarFiltros(){
+      document.getElementById("botoesCategorias").innerHTML = categorias.map(cat =>
+        `<button class="filter ${cat.valor === categoriaAtual ? "active" : ""}" data-categoria="${cat.valor}" onclick="selecionarCategoria('${cat.valor}', false)">${cat.rotulo}</button>`
+      ).join("");
+    }
+
+    function selecionarCategoria(categoria, rolar = true){
+      categoriaAtual = categoria;
+      montarFiltros();
+      atualizarCatalogo();
+      if(rolar) document.getElementById("catalogo").scrollIntoView({ behavior:"smooth" });
+    }
+
+    function atualizarCatalogo(){
+      const busca = document.getElementById("searchInput").value.trim().toLowerCase();
+      const ordem = document.getElementById("sortSelect").value;
+      let lista = produtos.filter(produto => {
+        const combinaCategoria = categoriaAtual === "Todas" || produto.categoria === categoriaAtual;
+        const texto = `${produto.nome} ${produto.categoria} ${produto.descricao}`.toLowerCase();
+        return combinaCategoria && texto.includes(busca);
+      });
+
+      if(ordem === "menor") lista.sort((a,b) => a.preco - b.preco);
+      if(ordem === "maior") lista.sort((a,b) => b.preco - a.preco);
+      if(ordem === "nome") lista.sort((a,b) => a.nome.localeCompare(b.nome, "pt-BR"));
+
+      const grid = document.getElementById("gridProdutos");
+      if(!lista.length){
+        grid.innerHTML = `<div class="empty"><i class="fa-solid fa-magnifying-glass"></i><h3>Nenhum produto encontrado</h3><p>Tente outra palavra ou fale com a loja para pedir ajuda.</p><button class="btn btn-gold" onclick="limparBusca()">Limpar busca</button></div>`;
+        return;
+      }
+
+      grid.innerHTML = lista.map(produto => `
+        <article class="product">
+          <div class="product-media">
+            <img src="${produto.img}" alt="${escapar(produto.nome)}" loading="lazy">
+            <span class="tag">${produto.selo}</span>
+            <button class="fav ${favoritos.has(produto.id) ? "active" : ""}" onclick="alternarFavorito(${produto.id})" aria-label="Favoritar ${escapar(produto.nome)}">
+              <i class="fa-${favoritos.has(produto.id) ? "solid" : "regular"} fa-heart"></i>
             </button>
-            <ul class="dropdown-menu dropdown-menu-end">
-              <li><a class="dropdown-item" href="#" onclick="logout()"><i class="fa-solid fa-right-from-bracket me-2"></i>Sair</a></li>
-            </ul>
           </div>
-        `;
-      } else {
-        area.innerHTML = `
-          <button class="btn btn-outline-dark btn-sm" data-bs-toggle="modal" data-bs-target="#modalAuth">
-            <i class="fa-solid fa-user me-1"></i> Entrar / Cadastrar
-          </button>
-        `;
+          <div class="product-body">
+            <h3>${escapar(produto.nome)}</h3>
+            <p>${escapar(produto.descricao)}</p>
+            <div class="price-row">
+              <div class="price"><small>por apenas</small>${dinheiro(produto.preco)}</div>
+              <button class="add" onclick="adicionarAoCarrinho(${produto.id})"><i class="fa-solid fa-plus"></i> Adicionar</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function limparBusca(){
+      document.getElementById("searchInput").value = "";
+      selecionarCategoria("Todas", false);
+    }
+
+    function alternarFavorito(id){
+      if(favoritos.has(id)){ favoritos.delete(id); mostrarToast("Removido dos favoritos."); }
+      else { favoritos.add(id); mostrarToast("Adicionado aos favoritos ❤️"); }
+      localStorage.setItem("nanebijus_favoritos", JSON.stringify([...favoritos]));
+      atualizarCatalogo();
+    }
+
+    function carregarCarrinhoSalvo(){
+      try{
+        const salvo = JSON.parse(localStorage.getItem("nanebijus_carrinho") || "[]");
+        carrinho = salvo.map(item => {
+          const produto = produtos.find(p => p.id === item.id);
+          return produto ? { ...produto, qtd: Math.max(1, Number(item.qtd) || 1) } : null;
+        }).filter(Boolean);
+      }catch(e){ carrinho = []; }
+    }
+
+    function salvarCarrinho(){
+      localStorage.setItem("nanebijus_carrinho", JSON.stringify(carrinho.map(item => ({ id:item.id, qtd:item.qtd }))));
+    }
+
+    function adicionarAoCarrinho(id){
+      const existente = carrinho.find(item => item.id === id);
+      if(existente) existente.qtd += 1;
+      else carrinho.push({ ...produtos.find(produto => produto.id === id), qtd:1 });
+      salvarCarrinho();
+      atualizarCarrinho();
+      mostrarToast("Produto adicionado ao carrinho ✨");
+    }
+
+    function alterarQtd(id, delta){
+      const item = carrinho.find(produto => produto.id === id);
+      if(!item) return;
+      item.qtd += delta;
+      if(item.qtd <= 0) carrinho = carrinho.filter(produto => produto.id !== id);
+      salvarCarrinho();
+      atualizarCarrinho();
+    }
+
+    function removerDoCarrinho(id){
+      carrinho = carrinho.filter(produto => produto.id !== id);
+      salvarCarrinho();
+      atualizarCarrinho();
+    }
+
+    function atualizarCarrinho(){
+      const container = document.getElementById("itensCarrinho");
+      const badge = document.getElementById("carrinhoQtd");
+      const subtotal = document.getElementById("subtotalCarrinho");
+      const qtdTotal = carrinho.reduce((soma,item) => soma + item.qtd, 0);
+      const total = carrinho.reduce((soma,item) => soma + item.preco * item.qtd, 0);
+      badge.textContent = qtdTotal;
+      subtotal.textContent = dinheiro(total);
+
+      if(!carrinho.length){
+        container.innerHTML = `<div class="cart-empty"><i class="fa-solid fa-bag-shopping"></i><h3>Seu carrinho está vazio</h3><p>Escolha pedrinhas, fios, fechos ou uma peça pronta para começar.</p><button class="btn btn-gold" onclick="fecharCarrinho();document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">Ver produtos</button></div>`;
+        return;
+      }
+
+      container.innerHTML = carrinho.map(item => `
+        <div class="cart-item">
+          <img src="${item.img}" alt="${escapar(item.nome)}">
+          <div>
+            <h4>${escapar(item.nome)}</h4>
+            <div class="unit">${dinheiro(item.preco)} cada</div>
+            <div class="qty">
+              <button onclick="alterarQtd(${item.id}, -1)" aria-label="Diminuir quantidade">−</button>
+              <strong>${item.qtd}</strong>
+              <button onclick="alterarQtd(${item.id}, 1)" aria-label="Aumentar quantidade">+</button>
+            </div>
+          </div>
+          <div style="text-align:right">
+            <strong>${dinheiro(item.preco * item.qtd)}</strong><br>
+            <button class="remove" onclick="removerDoCarrinho(${item.id})" aria-label="Remover item"><i class="fa-regular fa-trash-can"></i></button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function abrirCarrinho(){
+      document.getElementById("carrinhoWrap").classList.add("open");
+      document.getElementById("carrinhoWrap").setAttribute("aria-hidden","false");
+      document.body.style.overflow = "hidden";
+    }
+    function fecharCarrinho(){
+      document.getElementById("carrinhoWrap").classList.remove("open");
+      document.getElementById("carrinhoWrap").setAttribute("aria-hidden","true");
+      document.body.style.overflow = "";
+    }
+
+    function carregarUsuarioSalvo(){
+      try{ usuarioLogado = JSON.parse(localStorage.getItem("nanebijus_usuario") || "null"); }
+      catch(e){ usuarioLogado = null; }
+      atualizarHeaderUsuario();
+    }
+
+    function atualizarHeaderUsuario(){
+      const area = document.getElementById("areaUsuario");
+      if(usuarioLogado){
+        area.innerHTML = `<button class="icon-btn" onclick="logout()" title="Sair da conta"><i class="fa-solid fa-circle-user"></i> <span>Olá, ${escapar(usuarioLogado.nome.split(" ")[0])}</span></button>`;
+      }else{
+        area.innerHTML = `<button class="icon-btn" onclick="abrirAuth()"><i class="fa-regular fa-user"></i> <span>Entrar</span></button>`;
       }
     }
 
-    function alternarAbaAuth(tipo) {
-      if (tipo === 'login') {
-        document.getElementById('formLogin').style.display = 'block';
-        document.getElementById('formCadastro').style.display = 'none';
-        document.getElementById('tab-login').classList.add('active');
-        document.getElementById('tab-cadastro').classList.remove('active');
-      } else {
-        document.getElementById('formLogin').style.display = 'none';
-        document.getElementById('formCadastro').style.display = 'block';
-        document.getElementById('tab-cadastro').classList.add('active');
-        document.getElementById('tab-login').classList.remove('active');
-      }
+    function abrirAuth(){
+      document.getElementById("authWrap").classList.add("open");
+      document.getElementById("authWrap").setAttribute("aria-hidden","false");
+      document.body.style.overflow = "hidden";
+    }
+    function fecharAuth(){
+      document.getElementById("authWrap").classList.remove("open");
+      document.getElementById("authWrap").setAttribute("aria-hidden","true");
+      document.body.style.overflow = "";
     }
 
-    function executarCadastro(e) {
-      e.preventDefault();
-      const novoUsuario = {
-        nome: document.getElementById("cadNome").value,
-        telefone: document.getElementById("cadTelefone").value,
-        endereco: document.getElementById("cadEndereco").value,
-        cidade: document.getElementById("cadCidade").value,
+    function alternarAbaAuth(tipo){
+      const login = tipo === "login";
+      document.getElementById("formLogin").style.display = login ? "block" : "none";
+      document.getElementById("formCadastro").style.display = login ? "none" : "block";
+      document.getElementById("tab-login").classList.toggle("active", login);
+      document.getElementById("tab-cadastro").classList.toggle("active", !login);
+      document.getElementById("tituloAuth").textContent = login ? "Acessar a NaneBijus" : "Criar seu cadastro";
+    }
+
+    function executarCadastro(evento){
+      evento.preventDefault();
+      usuarioLogado = {
+        nome: document.getElementById("cadNome").value.trim(),
+        telefone: document.getElementById("cadTelefone").value.trim(),
+        endereco: document.getElementById("cadEndereco").value.trim(),
+        cidade: document.getElementById("cadCidade").value.trim(),
         senha: document.getElementById("cadSenha").value
       };
-
-      // Salva a conta
-      localStorage.setItem("nanebijus_usuario", JSON.stringify(novoUsuario));
-      usuarioLogado = novoUsuario;
-      
+      localStorage.setItem("nanebijus_usuario", JSON.stringify(usuarioLogado));
       atualizarHeaderUsuario();
-      bootstrap.Modal.getInstance(document.getElementById('modalAuth')).hide();
-      alert("Cadastro realizado com sucesso! Seus dados foram salvos.");
+      fecharAuth();
+      mostrarToast("Cadastro salvo. Bem-vinda à NaneBijus ✨");
+      if(carrinho.length) setTimeout(abrirCarrinho, 350);
     }
 
-    function executarLogin(e) {
-      e.preventDefault();
-      const id = document.getElementById("loginIdentificador").value;
-      
-      // Simulação de login buscando cadastro salvo
-      const sessao = localStorage.getItem("nanebijus_usuario");
-      if (sessao) {
-        usuarioLogado = JSON.parse(sessao);
-        atualizarHeaderUsuario();
-        bootstrap.Modal.getInstance(document.getElementById('modalAuth')).hide();
-      } else {
-        alert("Nenhum usuário encontrado. Crie um cadastro primeiro!");
+    function executarLogin(evento){
+      evento.preventDefault();
+      const salvo = JSON.parse(localStorage.getItem("nanebijus_usuario") || "null");
+      if(!salvo){
+        alternarAbaAuth("cadastro");
+        mostrarToast("Ainda não há cadastro neste aparelho. Crie o seu rapidinho.");
+        return;
       }
+      usuarioLogado = salvo;
+      atualizarHeaderUsuario();
+      fecharAuth();
+      mostrarToast(`Que bom te ver de novo, ${usuarioLogado.nome.split(" ")[0]} ✨`);
+      if(carrinho.length) setTimeout(abrirCarrinho, 350);
     }
 
-    function logout() {
+    function logout(){
+      if(!confirm("Deseja sair da sua conta neste aparelho?")) return;
       localStorage.removeItem("nanebijus_usuario");
       usuarioLogado = null;
       atualizarHeaderUsuario();
+      mostrarToast("Você saiu da conta.");
     }
 
-    // 4. RENDERIZAÇÃO E FILTROS DO CATÁLOGO
-    function renderizarProdutos(lista) {
-      const grid = document.getElementById("gridProdutos");
-      grid.innerHTML = "";
-
-      lista.forEach(prod => {
-        grid.innerHTML += `
-          <div class="col-6 col-md-4 col-lg-3">
-            <div class="card product-card h-100">
-              <img src="${prod.img}" class="product-img card-img-top" alt="${prod.nome}">
-              <div class="card-body d-flex flex-column justify-content-between">
-                <div>
-                  <span class="badge badge-cat mb-2">${prod.categoria}</span>
-                  <h6 class="card-title fw-bold text-dark">${prod.nome}</h6>
-                </div>
-                <div class="mt-3">
-                  <div class="fs-5 fw-bold text-success mb-2">R$ ${prod.preco.toFixed(2).replace('.', ',')}</div>
-                  <button class="btn btn-nane btn-sm w-100" onclick="adicionarAoCarrinho(${prod.id})">
-                    <i class="fa-solid fa-plus me-1"></i> Adicionar
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      });
-    }
-
-    function filtrarCategoria(cat, btn) {
-      document.querySelectorAll('#botoesCategorias button').forEach(b => {
-        b.classList.remove('btn-dark', 'active');
-        b.classList.add('btn-outline-dark');
-      });
-      btn.classList.remove('btn-outline-dark');
-      btn.classList.add('btn-dark', 'active');
-
-      if (cat === 'Todas') {
-        renderizarProdutos(produtos);
-      } else {
-        const filtrados = produtos.filter(p => p.categoria === cat);
-        renderizarProdutos(filtrados);
-      }
-    }
-
-    function filtrarProdutos() {
-      const busca = document.getElementById("searchInput").value.toLowerCase();
-      const filtrados = produtos.filter(p => p.nome.toLowerCase().includes(busca));
-      renderizarProdutos(filtrados);
-    }
-
-    // 5. CARRINHO DE COMPRAS & ENVIO PARA O WHATSAPP
-    function adicionarAoCarrinho(id) {
-      const itemExistente = carrinho.find(item => item.id === id);
-      if (itemExistente) {
-        itemExistente.qtd += 1;
-      } else {
-        const prod = produtos.find(p => p.id === id);
-        carrinho.push({ ...prod, qtd: 1 });
-      }
-      atualizarCarrinho();
-    }
-
-    function alterarQtd(id, delta) {
-      const item = carrinho.find(i => i.id === id);
-      if (item) {
-        item.qtd += delta;
-        if (item.qtd <= 0) {
-          carrinho = carrinho.filter(i => i.id !== id);
-        }
-      }
-      atualizarCarrinho();
-    }
-
-    function atualizarCarrinho() {
-      const container = document.getElementById("itensCarrinho");
-      const subtotalEl = document.getElementById("subtotalCarrinho");
-      const badge = document.getElementById("carrinhoQtd");
-
-      container.innerHTML = "";
-      let total = 0;
-      let qtdTotal = 0;
-
-      carrinho.forEach(item => {
-        const sub = item.preco * item.qtd;
-        total += sub;
-        qtdTotal += item.qtd;
-
-        container.innerHTML += `
-          <div class="d-flex align-items-center justify-content-between border-bottom py-2">
-            <div>
-              <div class="fw-bold small">${item.nome}</div>
-              <div class="text-muted small">R$ ${item.preco.toFixed(2).replace('.', ',')}</div>
-            </div>
-            <div class="d-flex align-items-center gap-2">
-              <button class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="alterarQtd(${item.id}, -1)">-</button>
-              <span>${item.qtd}</span>
-              <button class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="alterarQtd(${item.id}, 1)">+</button>
-            </div>
-          </div>
-        `;
-      });
-
-      subtotalEl.innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
-      badge.innerText = qtdTotal;
-    }
-
-    function iniciarCheckout() {
-      if (carrinho.length === 0) {
-        alert("Seu carrinho está vazio!");
+    function iniciarCheckout(){
+      if(!carrinho.length){
+        mostrarToast("Seu carrinho está vazio. Escolha um produto primeiro.");
         return;
       }
-
-      // Se o cliente não estiver logado, exige/abre o cadastro
-      if (!usuarioLogado) {
-        alert("Por favor, faça seu login ou crie seu cadastro rápido para podermos enviar os dados para a loja!");
-        alternarAbaAuth('cadastro');
-        const modal = new bootstrap.Modal(document.getElementById('modalAuth'));
-        modal.show();
+      if(!usuarioLogado){
+        fecharCarrinho();
+        alternarAbaAuth("cadastro");
+        abrirAuth();
+        mostrarToast("Faça seu cadastro rápido para enviar o pedido.");
         return;
       }
-
-      // Se já está logado, envia a lista direto para o WhatsApp!
       enviarPedidoWhatsApp();
     }
 
-    function enviarPedidoWhatsApp() {
-      let textoItens = "";
-      let totalPedido = 0;
+    function enviarPedidoWhatsApp(){
+      const total = carrinho.reduce((soma,item) => soma + item.preco * item.qtd, 0);
+      const itens = carrinho.map((item, indice) =>
+        `${indice + 1}. *${item.nome}*\n   Qtd: ${item.qtd}x | Subtotal: ${dinheiro(item.preco * item.qtd)}`
+      ).join("\n");
 
-      carrinho.forEach((item, idx) => {
-        const sub = item.preco * item.qtd;
-        totalPedido += sub;
-        textoItens += `${idx + 1}. *${item.nome}*\n   Qtd: ${item.qtd}x | Subtotal: R$ ${sub.toFixed(2).replace('.', ',')}\n`;
-      });
-
-      const mensagem = 
+      const mensagem =
 `🛍️ *NOVO PEDIDO - NANEBIJUS* ✨
 --------------------------------
 👤 *CLIENTE:* ${usuarioLogado.nome}
 📱 *TELEFONE:* ${usuarioLogado.telefone}
 📍 *ENTREGA:* ${usuarioLogado.endereco}
-🏙️️ *CIDADE:* ${usuarioLogado.cidade}
+🏙️ *CIDADE:* ${usuarioLogado.cidade}
 
 🛒 *ITENS DO PEDIDO:*
-${textoItens}
+${itens}
 --------------------------------
-💰 *VALOR TOTAL:* R$ ${totalPedido.toFixed(2).replace('.', ',')}
+💰 *TOTAL DOS PRODUTOS:* ${dinheiro(total)}
 
-Aguardando confirmação e chave PIX para pagamento!`;
+Aguardo a confirmação de disponibilidade, entrega e pagamento. Obrigada!`;
 
-      const urlWhatsApp = `https://wa.me/${NUMERO_WHATSAPP_EMPRESA}?text=${encodeURIComponent(mensagem)}`;
-      window.open(urlWhatsApp, "_blank");
+      window.open(`https://wa.me/${NUMERO_WHATSAPP_EMPRESA}?text=${encodeURIComponent(mensagem)}`, "_blank");
     }
+
+    function falarComLoja(){
+      const mensagem = "Olá, NaneBijus! Vim pelo site e quero ajuda para escolher produtos. Pode me atender?";
+      window.open(`https://wa.me/${NUMERO_WHATSAPP_EMPRESA}?text=${encodeURIComponent(mensagem)}`, "_blank");
+    }
+
+    function mostrarToast(texto){
+      const toast = document.getElementById("toast");
+      toast.textContent = texto;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+    }
+
+    function ativarReveal(){
+      const elementos = document.querySelectorAll(".reveal");
+      if(!("IntersectionObserver" in window)){
+        elementos.forEach(el => el.classList.add("visible"));
+        return;
+      }
+      const observador = new IntersectionObserver(entradas => {
+        entradas.forEach(entrada => {
+          if(entrada.isIntersecting){
+            entrada.target.classList.add("visible");
+            observador.unobserve(entrada.target);
+          }
+        });
+      }, { threshold:.12 });
+      elementos.forEach(el => observador.observe(el));
+    }
+
+    document.addEventListener("keydown", evento => {
+      if(evento.key === "Escape"){ fecharCarrinho(); fecharAuth(); }
+    });
   </script>
 </body>
 </html>
