@@ -210,10 +210,20 @@
       .custom{padding:30px 22px}.footer-grid{grid-template-columns:1fr}
       .cart-item{grid-template-columns:64px 1fr auto}.cart-item img{width:64px;height:64px}
     }
+
+    .combos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .combo{background:linear-gradient(160deg,#3d2436,#5a3550);color:#fff;border-radius:26px;padding:26px;box-shadow:var(--shadow)}
+    .combo img{width:100%;height:180px;object-fit:cover;border-radius:18px;margin-bottom:18px}
+    .combo h3{font-family:'Fraunces',serif;font-size:1.55rem;margin:0 0 10px;color:#f3d9a4}
+    .combo p{color:#eadff0;line-height:1.65;margin:0 0 16px}
+    .combo .de{text-decoration:line-through;opacity:.75;margin-right:8px}
+    .combo .por{font-size:1.5rem;font-weight:800;color:#fff}
+    .combo button{margin-top:16px;width:100%}
+    @media(max-width:900px){.combos{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
-  <div class="topbar">✨ Pedidos pelo WhatsApp · <strong>Monte seu carrinho</strong> e finalize em poucos minutos</div>
+  <div class="topbar">🎄 <strong>Presentes de Natal feitos à mão</strong> · Peça pelo WhatsApp e presenteie com carinho ✨</div>
 
   <nav class="nav">
     <div class="container nav-inner">
@@ -292,6 +302,39 @@
             <img src="images/colar-micangas.jpg" alt="Bijuterias prontas">
             <div><h3>Bijuterias Prontas</h3><p>Peças para usar ou presentear.</p></div>
           </button>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section" id="combos" style="padding-top:20px">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">🎄 Especial de Natal</span><h2>Combos para<br>presentear</h2></div>
+          <p>Conjuntos pensados para presentear sem errar — e com preço especial de fim de ano. Adicione ao carrinho e finalize pelo WhatsApp.</p>
+        </div>
+        <div class="combos">
+          <article class="combo reveal">
+            <img src="images/pulseira-olho-grego.jpg" alt="Kit presente NaneBijus">
+            <h3>Kit Presente</h3>
+            <p>Pulseira Olho Grego Folheada + Brinco Argola Dourada Clássica. O presente completo, pronto para entregar.</p>
+            <span class="de">R$ 54,80</span><span class="por">R$ 49,90</span>
+            <button class="btn btn-gold" onclick="adicionarAoCarrinho(19)">Adicionar combo ao carrinho</button>
+          </article>
+          <article class="combo reveal">
+            <img src="images/tornozeleira-turquesa.jpg" alt="Combo da sorte NaneBijus">
+            <h3>Combo da Sorte</h3>
+            <p>Pulseira Olho Grego + Tornozeleira Turquesa. Proteção e boas energias para virar o ano brilhando.</p>
+            <span class="de">R$ 57,80</span><span class="por">R$ 52,90</span>
+            <button class="btn btn-gold" onclick="adicionarAoCarrinho(20)">Adicionar combo ao carrinho</button>
+          </article>
+          <article class="combo reveal">
+            <img src="images/pedrinhas-cristal.jpg" alt="Monte sua pulseira NaneBijus">
+            <h3>Monte Sua Pulseira</h3>
+            <p>Pedrinhas de Cristal + Fio de Silicone Elástico + Kit Fechos Dourados. Tudo para criar a sua primeira peça.</p>
+            <span class="de">R$ 36,80</span><span class="por">R$ 32,90</span>
+            <button class="btn btn-gold" onclick="adicionarAoCarrinho(21)">Adicionar combo ao carrinho</button>
+          </article>
         </div>
       </div>
     </section>
@@ -475,7 +518,10 @@
       { id:15, nome:"Pulseira de Pérolas com Fecho Dourado", categoria:"Prontas", preco:32.90, img:"images/pulseira-perolas.jpg", selo:"Elegante", descricao:"Pérolas delicadas e fecho dourado em uma pulseira clássica e feminina." },
       { id:16, nome:"Colar Dourado com Pingente de Coração", categoria:"Prontas", preco:39.90, img:"images/colar-coracao-dourado.jpg", selo:"Para presentear", descricao:"Corrente delicada com coração dourado: romântico, leve e cheio de significado." },
       { id:17, nome:"Kit Pulseiras Infantis Coloridas", categoria:"Artesanato", preco:34.90, img:"images/kit-pulseiras-infantil.jpg", selo:"Kit criativo", descricao:"Miçangas, fio elástico e pingentes divertidos para crianças criarem suas pulseiras." },
-      { id:18, nome:"Kit Completo de Bijuterias para Iniciantes", categoria:"Artesanato", preco:59.90, img:"images/kit-completo-iniciante.jpg", selo:"Kit completo", descricao:"Caixa organizada com miçangas, fios, fechos, pingentes e ferramentas para começar." }
+      { id:18, nome:"Kit Completo de Bijuterias para Iniciantes", categoria:"Artesanato", preco:59.90, img:"images/kit-completo-iniciante.jpg", selo:"Kit completo", descricao:"Caixa organizada com miçangas, fios, fechos, pingentes e ferramentas para começar." },
+      { id:19, nome:"Kit Presente de Natal (Pulseira Olho Grego + Brinco Argola)", categoria:"Combos", preco:49.90, img:"images/pulseira-olho-grego.jpg", selo:"🎄 Natal", descricao:"Combo especial de Natal: pulseira olho grego folheada e brinco argola dourada clássica." },
+      { id:20, nome:"Combo da Sorte (Pulseira Olho Grego + Tornozeleira Turquesa)", categoria:"Combos", preco:52.90, img:"images/tornozeleira-turquesa.jpg", selo:"🎄 Natal", descricao:"Combo especial de fim de ano: pulseira olho grego e tornozeleira de pedrinhas turquesa." },
+      { id:21, nome:"Monte Sua Pulseira (Pedrinhas + Fio de Silicone + Fechos)", categoria:"Combos", preco:32.90, img:"images/pedrinhas-cristal.jpg", selo:"🎄 Natal", descricao:"Combo para criar: pedrinhas de cristal, fio de silicone elástico e kit de fechos dourados." }
     ];
 
     const categorias = [
