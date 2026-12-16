@@ -6,6 +6,13 @@
   <title>NaneBijus | Bijuterias & Artesanato</title>
   <meta name="description" content="NaneBijus: pedrinhas, fios, fechos, kits e bijuterias prontas para criar, presentear e brilhar. Monte seu pedido e finalize pelo WhatsApp.">
   <meta name="theme-color" content="#3d2436">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NaneBijus">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -240,6 +247,7 @@
         <div class="hero-actions">
           <a class="btn btn-gold" href="#catalogo">Ver o catálogo <i class="fa-solid fa-arrow-down"></i></a>
           <a class="btn btn-light" href="#como-pedir">Como fazer meu pedido</a>
+          <button class="btn btn-dark" id="botaoInstalar" onclick="instalarAplicativo()" style="display:none"><i class="fa-solid fa-mobile-screen-button"></i> Instalar aplicativo</button>
         </div>
         <div class="hero-points">
           <div class="point"><i class="fa-solid fa-layer-group"></i><strong>Variedade</strong><span>Insumos e peças prontas em um só lugar.</span></div>
@@ -794,6 +802,32 @@ Aguardo a confirmação de disponibilidade, entrega e pagamento. Obrigada!`;
         });
       }, { threshold:.12 });
       elementos.forEach(el => observador.observe(el));
+    }
+
+    // Aplicativo instalável (PWA)
+    let promptInstalacao = null;
+    if("serviceWorker" in navigator){
+      window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+    }
+    window.addEventListener("beforeinstallprompt", evento => {
+      evento.preventDefault();
+      promptInstalacao = evento;
+      document.getElementById("botaoInstalar").style.display = "inline-flex";
+    });
+    window.addEventListener("appinstalled", () => {
+      promptInstalacao = null;
+      document.getElementById("botaoInstalar").style.display = "none";
+      mostrarToast("NaneBijus instalada no seu celular ✨");
+    });
+    async function instalarAplicativo(){
+      if(!promptInstalacao){
+        mostrarToast("Abra o menu do navegador e toque em Instalar aplicativo ou Adicionar à tela inicial.");
+        return;
+      }
+      promptInstalacao.prompt();
+      await promptInstalacao.userChoice;
+      promptInstalacao = null;
+      document.getElementById("botaoInstalar").style.display = "none";
     }
 
     document.addEventListener("keydown", evento => {
