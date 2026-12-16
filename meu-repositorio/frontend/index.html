@@ -825,12 +825,12 @@ Aguardo a confirmação de disponibilidade, entrega e pagamento. Obrigada!`;
       window.open(`https://wa.me/${NUMERO_WHATSAPP_EMPRESA}?text=${encodeURIComponent(mensagem)}`, "_blank");
     }
 
-    function mostrarToast(texto){
+    function mostrarToast(texto, duracao = 2800){
       const toast = document.getElementById("toast");
       toast.textContent = texto;
       toast.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), duracao);
     }
 
     function ativarReveal(){
@@ -865,7 +865,16 @@ Aguardo a confirmação de disponibilidade, entrega e pagamento. Obrigada!`;
       document.getElementById("botaoInstalar").style.display = "none";
       mostrarToast("NaneBijus instalada no seu celular ✨");
     });
+    const ehIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const jaInstalado = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    if(ehIOS && !jaInstalado){
+      document.getElementById("botaoInstalar").style.display = "inline-flex";
+    }
     async function instalarAplicativo(){
+      if(ehIOS && !jaInstalado){
+        mostrarToast("No iPhone: toque em Compartilhar (quadrado com seta ↑) e depois em Adicionar à Tela de Início.", 9000);
+        return;
+      }
       if(!promptInstalacao){
         mostrarToast("Abra o menu do navegador e toque em Instalar aplicativo ou Adicionar à tela inicial.");
         return;
