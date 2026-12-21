@@ -1,6 +1,46 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
+<head><script>/* Instalar o app: 1 clique onde o aparelho permite */
+(function(){var P=null,quer=/[?&]instalar=1/.test(location.search),ua=navigator.userAgent||'';
+function instalado(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
+function ehIOS(){return /iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
+function ehAndroid(){return /Android/i.test(ua)}
+function interno(){return /Instagram|FBAN|FBAV|FB_IAB|FBIOS|WhatsApp|TikTok|musical_ly|Bytedance/i.test(ua)}
+function botoes(){return document.querySelectorAll('[data-instalar-app]')}
+function atualizar(){botoes().forEach(function(b){b.style.display='';b.textContent=instalado()?'\u2713 App instalado':(quer&&P?'\u2B07 Toque para instalar gr\u00e1tis':'\u2B07 Baixar o app gr\u00e1tis')})}
+async function tentar(){if(!P)return false;var p=P;P=null;try{await p.prompt();var r=await p.userChoice;atualizar();return !!(r&&r.outcome==='accepted')}catch(e){atualizar();return false}}
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();P=e;atualizar();if(quer&&!instalado())tentar()});
+addEventListener('appinstalled',function(){P=null;atualizar()});
+function fechar(){var m=document.getElementById('painelInstalarApp');if(m)m.remove()}
+function painel(titulo,passos,extra){fechar();var f=document.createElement('div');f.id='painelInstalarApp';f.setAttribute('style','position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center;padding:14px');
+f.innerHTML='<div role="dialog" aria-modal="true" aria-label="'+titulo+'" style="background:#171321;color:#fff;max-width:430px;width:100%;border-radius:22px;padding:22px;font-family:system-ui,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.5)">'
++'<div style="font-size:21px;font-weight:900;margin-bottom:6px">\u2B07 '+titulo+'</div>'
++'<div style="opacity:.85;font-size:15px;margin-bottom:14px">Gr\u00e1tis, sem loja de aplicativos. O \u00edcone fica na tela do celular.</div>'
++passos+(extra||'')
++'<button type="button" data-fechar-instalar style="width:100%;margin-top:16px;padding:15px;border:0;border-radius:14px;background:#c99a5b;color:#2d2230;font-size:17px;font-weight:900;cursor:pointer">Entendi</button></div>';
+f.addEventListener('click',function(e){if(e.target===f||e.target.hasAttribute('data-fechar-instalar'))fechar()});
+document.body.appendChild(f);return f}
+function passo(n,t){return '<div style="display:flex;gap:12px;align-items:flex-start;margin:12px 0"><span style="flex:0 0 34px;height:34px;border-radius:50%;background:#c99a5b;color:#2d2230;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px">'+n+'</span><span style="font-size:17px;line-height:1.45;padding-top:5px">'+t+'</span></div>'}
+function painelIOS(){var dentro=interno();var extra='';
+if(dentro)extra='<button type="button" data-copiar-link style="width:100%;margin-top:8px;padding:15px;border:2px solid #c99a5b;border-radius:14px;background:transparent;color:#fff;font-size:16px;font-weight:800;cursor:pointer">Copiar o link do app</button><div data-copiado style="text-align:center;font-size:14px;opacity:.85;margin-top:8px"></div>';
+var f=painel('Baixar no iPhone',
+(dentro?passo(1,'Toque em <b>\u2026</b> (ou <b>Compartilhar</b>) aqui em cima e escolha <b>Abrir no Safari</b>. Se n\u00e3o achar, copie o link abaixo e cole no Safari.'):'')
++passo(dentro?2:1,'No Safari, toque em <b>Compartilhar</b> <span style="font-size:20px">\u2B06\uFE0F</span> (embaixo da tela).')
++passo(dentro?3:2,'Toque em <b>Adicionar \u00e0 Tela de In\u00edcio</b> \u2795 e depois em <b>Adicionar</b>.'),extra);
+var c=f.querySelector('[data-copiar-link]');if(c)c.onclick=async function(){var link=location.origin+location.pathname;try{await navigator.clipboard.writeText(link)}catch(e){var i=document.createElement('input');i.value=link;document.body.appendChild(i);i.select();try{document.execCommand('copy')}catch(_){}i.remove()}f.querySelector('[data-copiado]').textContent='Link copiado. Abra o Safari e cole na barra de cima.'}}
+function painelSemPrompt(){painel('Baixar o app gr\u00e1tis',passo(1,'Seu navegador ainda n\u00e3o liberou a instala\u00e7\u00e3o num clique aqui.')+passo(2,'Recarregue a p\u00e1gina e toque de novo em <b>Baixar o app gr\u00e1tis</b> \u2014 na maioria dos aparelhos a instala\u00e7\u00e3o abre na hora.'))}
+function abrirChrome(){var u=new URL(location.href);u.searchParams.set('instalar','1');var destino=u.href;
+location.href='intent://'+u.host+u.pathname+u.search+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(destino)+';end'}
+async function clique(){if(instalado()){painel('App instalado',passo(1,'O NaneBijus j\u00e1 est\u00e1 instalado neste aparelho.'));return}
+if(P){await tentar();return}
+if(ehAndroid()&&interno()){abrirChrome();return}
+if(ehIOS()){painelIOS();return}
+painelSemPrompt()}
+window.instalarAppGratis=clique;
+window.__ligarInstalar=function(b){if(!b)return;b.setAttribute('data-instalar-app','');b.onclick=function(ev){if(ev)ev.preventDefault();clique()};atualizar()};
+document.addEventListener('DOMContentLoaded',function(){botoes().forEach(function(b){b.onclick=function(ev){ev.preventDefault();clique()}});atualizar()});
+})();
+</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NaneBijus | Bijuterias & Artesanato</title>
@@ -257,7 +297,7 @@
         <div class="hero-actions">
           <a class="btn btn-gold" href="#catalogo">Ver o catálogo <i class="fa-solid fa-arrow-down"></i></a>
           <a class="btn btn-light" href="#como-pedir">Como fazer meu pedido</a>
-          <button class="btn btn-dark" id="botaoInstalar" onclick="instalarAplicativo()" style="display:none"><i class="fa-solid fa-mobile-screen-button"></i> Instalar aplicativo</button>
+          <button class="btn btn-dark" id="botaoInstalar" type="button" data-instalar-app>⬇ Baixar o app grátis</button>
         </div>
         <div class="hero-points">
           <div class="point"><i class="fa-solid fa-layer-group"></i><strong>Variedade</strong><span>Insumos e peças prontas em um só lugar.</span></div>
@@ -850,41 +890,13 @@ Aguardo a confirmação de disponibilidade, entrega e pagamento. Obrigada!`;
       elementos.forEach(el => observador.observe(el));
     }
 
-    // Aplicativo instalável (PWA)
-    let promptInstalacao = null;
+    // Aplicativo instalável (PWA): botão e instalação pelo padrão único no topo da página
     if("serviceWorker" in navigator){
       window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     }
-    window.addEventListener("beforeinstallprompt", evento => {
-      evento.preventDefault();
-      promptInstalacao = evento;
-      document.getElementById("botaoInstalar").style.display = "inline-flex";
-    });
     window.addEventListener("appinstalled", () => {
-      promptInstalacao = null;
-      document.getElementById("botaoInstalar").style.display = "none";
       mostrarToast("NaneBijus instalada no seu celular ✨");
     });
-    const ehIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    const jaInstalado = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-    if(ehIOS && !jaInstalado){
-      document.getElementById("botaoInstalar").style.display = "inline-flex";
-    }
-    async function instalarAplicativo(){
-      if(ehIOS && !jaInstalado){
-        mostrarToast("No iPhone: toque em Compartilhar (quadrado com seta ↑) e depois em Adicionar à Tela de Início.", 9000);
-        return;
-      }
-      if(!promptInstalacao){
-        mostrarToast("Abra o menu do navegador e toque em Instalar aplicativo ou Adicionar à tela inicial.");
-        return;
-      }
-      promptInstalacao.prompt();
-      await promptInstalacao.userChoice;
-      promptInstalacao = null;
-      document.getElementById("botaoInstalar").style.display = "none";
-    }
-
     document.addEventListener("keydown", evento => {
       if(evento.key === "Escape"){ fecharCarrinho(); fecharAuth(); }
     });

@@ -1,4 +1,4 @@
-const CACHE = "nanebijus-v1";
+const CACHE = "nanebijus-v2";
 const ESSENCIAIS = [
   "/",
   "/manifest.webmanifest",
