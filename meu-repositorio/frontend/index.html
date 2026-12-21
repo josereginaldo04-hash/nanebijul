@@ -520,7 +520,7 @@ document.addEventListener('DOMContentLoaded',function(){botoes().forEach(functio
         </div>
 
         <form id="formLogin" onsubmit="executarLogin(event)">
-          <div class="field"><label for="loginIdentificador">Telefone ou e-mail</label><input id="loginIdentificador" required placeholder="Ex: (81) 99999-9999"></div>
+          <div class="field"><label for="loginIdentificador">Telefone ou e-mail</label><input id="loginIdentificador" required placeholder="Ex.: (81) 99999-9999"></div>
           <div class="field"><label for="loginSenha">Senha</label><input id="loginSenha" type="password" required placeholder="Sua senha"></div>
           <button class="btn btn-gold" style="width:100%" type="submit">Entrar</button>
           <p class="form-note">Seu cadastro fica salvo neste aparelho para agilizar os próximos pedidos.</p>
@@ -530,7 +530,7 @@ document.addEventListener('DOMContentLoaded',function(){botoes().forEach(functio
           <div class="field"><label for="cadNome">Nome completo</label><input id="cadNome" required placeholder="Seu nome"></div>
           <div class="field"><label for="cadTelefone">WhatsApp / telefone</label><input id="cadTelefone" type="tel" required placeholder="(81) 99999-9999"></div>
           <div class="field"><label for="cadEndereco">Endereço de entrega</label><input id="cadEndereco" required placeholder="Rua, número e bairro"></div>
-          <div class="field"><label for="cadCidade">Cidade / estado</label><input id="cadCidade" required placeholder="Ex: Recife - PE"></div>
+          <div class="field"><label for="cadCidade">Cidade / estado</label><input id="cadCidade" required placeholder="Ex.: Recife - PE"></div>
           <div class="field"><label for="cadSenha">Criar senha</label><input id="cadSenha" type="password" required placeholder="Crie uma senha"></div>
           <button class="btn btn-gold" style="width:100%" type="submit">Cadastrar e continuar</button>
           <p class="form-note">Usamos esses dados apenas para montar e organizar o seu pedido.</p>
@@ -546,12 +546,12 @@ document.addEventListener('DOMContentLoaded',function(){botoes().forEach(functio
 
     const produtos = [
       { id:1, nome:"Pedrinhas de Cristal 6mm (Pacote 100g)", categoria:"Pedrinhas", preco:14.90, img:"images/pedrinhas-cristal.jpg", selo:"Para criar", descricao:"Cristais delicados para dar brilho a pulseiras, colares e peças artesanais." },
-      { id:2, nome:"Fio de Nylon Transparente 0.35mm", categoria:"Fios", preco:8.50, img:"images/fio-nylon.jpg", selo:"Essencial", descricao:"Fio discreto e resistente para montar bijuterias com acabamento limpo." },
+      { id:2, nome:"Fio de Náilon Transparente 0,35 mm", categoria:"Fios", preco:8.50, img:"images/fio-nylon.jpg", selo:"Essencial", descricao:"Fio discreto e resistente para montar bijuterias com acabamento limpo." },
       { id:3, nome:"Fio de Silicone Elástico para Pulseiras", categoria:"Fios", preco:9.90, img:"images/fio-silicone.jpg", selo:"Essencial", descricao:"Elasticidade e praticidade para pulseiras confortáveis e bem ajustadas." },
       { id:4, nome:"Kit Fechos Lagostim + Terminais Dourados", categoria:"Fechos", preco:12.00, img:"images/kit-fechos.jpg", selo:"Acabamento", descricao:"Fechos e terminais dourados para finalizar suas peças com elegância." },
       { id:5, nome:"Pulseira Pronta Olho Grego Folheada", categoria:"Prontas", preco:29.90, img:"images/pulseira-olho-grego.jpg", selo:"Peça pronta", descricao:"Pulseira dourada com olhos gregos azuis: proteção, charme e presença." },
       { id:6, nome:"Colar Artesanal de Miçangas Coloridas", categoria:"Prontas", preco:35.00, img:"images/colar-micangas.jpg", selo:"Peça pronta", descricao:"Colar artesanal colorido para iluminar o visual e presentear com alegria." },
-      { id:7, nome:"Miçangas de Vidro Coloridas (Pacote 100g)", categoria:"Pedrinhas", preco:16.90, img:"images/micangas-coloridas.jpg", selo:"Colorido", descricao:"Mix vibrante de miçangas para pulseiras, colares e artesanatos cheios de vida." },
+      { id:7, nome:"Miçangas de Vidro Coloridas (Pacote 100g)", categoria:"Pedrinhas", preco:16.90, img:"images/micangas-coloridas.jpg", selo:"Colorido", descricao:"Mistura vibrante de miçangas para pulseiras, colares e artesanatos cheios de vida." },
       { id:8, nome:"Pérolas Sintéticas Brancas 8mm", categoria:"Pedrinhas", preco:18.90, img:"images/perolas-sinteticas.jpg", selo:"Clássico", descricao:"Pérolas com brilho delicado para peças elegantes e atemporais." },
       { id:9, nome:"Fio Encerado Marrom 1mm", categoria:"Fios", preco:11.90, img:"images/fio-encerado-marrom.jpg", selo:"Artesanal", descricao:"Ideal para pulseiras ajustáveis, macramê e acabamentos rústicos." },
       { id:10, nome:"Cordão de Couro Sintético Preto", categoria:"Fios", preco:13.90, img:"images/cordao-couro-preto.jpg", selo:"Versátil", descricao:"Base moderna para colares com pingente e pulseiras masculinas ou unissex." },
@@ -571,7 +571,7 @@ document.addEventListener('DOMContentLoaded',function(){botoes().forEach(functio
     const categorias = [
       { valor:"Todas", rotulo:"Todas" },
       { valor:"Pedrinhas", rotulo:"Pedrinhas & Miçangas" },
-      { valor:"Fios", rotulo:"Fios (Nylon/Silicone)" },
+      { valor:"Fios", rotulo:"Fios (Náilon/Silicone)" },
       { valor:"Fechos", rotulo:"Fechos & Terminais" },
       { valor:"Prontas", rotulo:"Bijuterias Prontas" },
       { valor:"Artesanato", rotulo:"Kits & Artesanatos" }
@@ -617,11 +617,12 @@ document.addEventListener('DOMContentLoaded',function(){botoes().forEach(functio
     }
 
     function atualizarCatalogo(){
-      const busca = document.getElementById("searchInput").value.trim().toLowerCase();
+      const normalizar = valor => valor.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/nylon/g, "nailon");
+      const busca = normalizar(document.getElementById("searchInput").value.trim());
       const ordem = document.getElementById("sortSelect").value;
       let lista = produtos.filter(produto => {
         const combinaCategoria = categoriaAtual === "Todas" || produto.categoria === categoriaAtual;
-        const texto = `${produto.nome} ${produto.categoria} ${produto.descricao}`.toLowerCase();
+        const texto = normalizar(`${produto.nome} ${produto.categoria} ${produto.descricao}`);
         return combinaCategoria && texto.includes(busca);
       });
 
