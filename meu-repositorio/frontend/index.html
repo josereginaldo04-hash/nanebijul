@@ -1,16 +1,18 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head><script>/* Instalar o app: 1 clique onde o aparelho permite */
-(function(){var P=null,quer=/[?&]instalar=1/.test(location.search),ua=navigator.userAgent||'';
-function instalado(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
+(function(){var P=null,jaInstalado=false,quer=/[?&]instalar=1/.test(location.search),ua=navigator.userAgent||'';
+function instalado(){if(jaInstalado)return true;try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
 function ehIOS(){return /iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
 function ehAndroid(){return /Android/i.test(ua)}
 function interno(){return /Instagram|FBAN|FBAV|FB_IAB|FBIOS|WhatsApp|TikTok|musical_ly|Bytedance/i.test(ua)}
 function botoes(){return document.querySelectorAll('[data-instalar-app]')}
-function atualizar(){botoes().forEach(function(b){b.style.display='';b.textContent=instalado()?'\u2713 App instalado':(quer&&P?'\u2B07 Toque para instalar gr\u00e1tis':'\u2B07 Baixar o app gr\u00e1tis')})}
+function atualizar(){botoes().forEach(function(b){b.style.display='';b.textContent=instalado()?'\u2713 App j\u00e1 instalado':(quer&&P?'\u2B07 Toque para instalar gr\u00e1tis':'\u2B07 Baixar o app gr\u00e1tis')})}
+function verificarJaInstalado(){if(navigator.getInstalledRelatedApps){return navigator.getInstalledRelatedApps().then(function(a){if(a&&a.length){jaInstalado=true;P=null;atualizar()}return jaInstalado}).catch(function(){return jaInstalado})}return Promise.resolve(jaInstalado)}
 async function tentar(){if(!P)return false;var p=P;P=null;try{await p.prompt();var r=await p.userChoice;atualizar();return !!(r&&r.outcome==='accepted')}catch(e){atualizar();return false}}
-addEventListener('beforeinstallprompt',function(e){e.preventDefault();P=e;atualizar();if(quer&&!instalado())tentar()});
-addEventListener('appinstalled',function(){P=null;atualizar()});
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();P=e;atualizar();if(quer&&!instalado()&&!jaInstalado)tentar()});
+addEventListener('appinstalled',function(){P=null;jaInstalado=true;atualizar()});
+verificarJaInstalado();
 function fechar(){var m=document.getElementById('painelInstalarApp');if(m)m.remove()}
 function painel(titulo,passos,extra){fechar();var f=document.createElement('div');f.id='painelInstalarApp';f.setAttribute('style','position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center;padding:14px');
 f.innerHTML='<div role="dialog" aria-modal="true" aria-label="'+titulo+'" style="background:#171321;color:#fff;max-width:430px;width:100%;border-radius:22px;padding:22px;font-family:system-ui,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.5)">'
@@ -32,10 +34,10 @@ var f=painel('Baixar no iPhone',
 var bi=f.querySelector('[data-baixar-ios]');if(bi)bi.onclick=function(){compartilharIOS()};
 var c=f.querySelector('[data-copiar-link]');if(c)c.onclick=async function(){var link=location.origin+location.pathname+'?instalar=1';try{await navigator.clipboard.writeText(link)}catch(e){var i=document.createElement('input');i.value=link;document.body.appendChild(i);i.select();try{document.execCommand('copy')}catch(_){}i.remove()}f.querySelector('[data-copiado]').textContent='\u2705 Link copiado! Abra o Safari e cole.'}}
 async function compartilharIOS(){var url=location.origin+location.pathname;if(navigator.share){try{await navigator.share({title:document.title,url:url});fechar();return}catch(e){}}painelIOS()}
-function painelSemPrompt(){painel('Baixar o app gr\u00e1tis',passo(1,'Seu navegador ainda n\u00e3o liberou a instala\u00e7\u00e3o num clique aqui.')+passo(2,'Recarregue a p\u00e1gina e toque de novo em <b>Baixar o app gr\u00e1tis</b> \u2014 na maioria dos aparelhos a instala\u00e7\u00e3o abre na hora.'))}
+function painelSemPrompt(){var extra='<button type="button" data-recarregar-instalar style="width:100%;margin-top:10px;padding:18px;border:0;border-radius:16px;background:#fff;color:#111;font-size:19px;font-weight:900;cursor:pointer">Recarregar e tentar de novo</button>';var f=ehAndroid()?painel('Baixar o app gr\u00e1tis',passo(1,'Toque nos <b>\u22ee</b> do Chrome, l\u00e1 em cima, e escolha <b>Instalar app</b> ou <b>Adicionar \u00e0 tela inicial</b>.'),extra):painel('Baixar o app gr\u00e1tis',passo(1,'Seu navegador ainda n\u00e3o liberou a instala\u00e7\u00e3o num clique aqui.'),extra);var r=f.querySelector('[data-recarregar-instalar]');if(r)r.onclick=function(){var u=new URL(location.href);u.searchParams.set('instalar','1');location.href=u.href}}
 function abrirChrome(){var u=new URL(location.href);u.searchParams.set('instalar','1');var destino=u.href;
 location.href='intent://'+u.host+u.pathname+u.search+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(destino)+';end'}
-async function clique(){if(instalado()){painel('App instalado',passo(1,'O NaneBijus j\u00e1 est\u00e1 instalado neste aparelho.'));return}
+async function clique(){await verificarJaInstalado();if(instalado()){painel('App j\u00e1 instalado',passo(1,'Ele j\u00e1 est\u00e1 na tela do seu celular. \u00c9 s\u00f3 tocar no \u00edcone dele para abrir.'));return}
 if(P){await tentar();return}
 if(ehAndroid()&&interno()){abrirChrome();return}
 if(ehIOS()){if(interno())painelIOS();else await compartilharIOS();return}

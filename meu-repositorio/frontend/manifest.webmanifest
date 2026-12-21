@@ -29,5 +29,12 @@
   "short_name": "NaneBijus",
   "start_url": "/",
   "theme_color": "#3d2436",
-  "id": "/"
+  "id": "/",
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://nanebijul-xylf.onrender.com/manifest.webmanifest"
+    }
+  ],
+  "prefer_related_applications": false
 }
